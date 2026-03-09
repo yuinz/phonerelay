@@ -16,7 +16,7 @@ const activeSockets = new Map();
 
 async function connectToRelay() {
   try {
-    const RELAY_URL = 'http://127.0.0.1:3000';
+    const RELAY_URL = 'https://phonerelay.onrender.com';
     console.log(`[Host] Requesting session code from ${RELAY_URL}/session...`);
     
     const res = await fetch(`${RELAY_URL}/session`, { method: 'POST' });
@@ -25,7 +25,7 @@ async function connectToRelay() {
     console.log(`🔑 HOST SESSION CODE: ${code}`);
     console.log(`================================\n`);
 
-    const ws = new WebSocket(`ws://127.0.0.1:3000/host/${code}`);
+    const ws = new WebSocket(`wss://phonerelay.onrender.com/host/${code}`);
 
     ws.on('open', () => {
       console.log('🟢 [Host] Connected to Relay WebSocket. Waiting for client...');

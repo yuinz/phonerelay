@@ -9,7 +9,7 @@ if (!code) {
   process.exit(1);
 }
 
-const RELAY_URL = 'ws://127.0.0.1:3000';
+const RELAY_URL = 'wss://phonerelay.onrender.com';
 const ws = new WebSocket(`${RELAY_URL}/client/${code}`);
 
 // Track all open TCP sockets from the local browser/curl

@@ -15,6 +15,11 @@ function makeCode() {
 
 app.use(express.json());
 
+// Simple health check so the public URL doesn't return "Cannot GET /"
+app.get('/', (req, res) => {
+  res.send('🌐 PhoneRelay Server is running!');
+});
+
 // Friend's app calls this to register a new session
 app.post('/session', (req, res) => {
   const code = makeCode();
