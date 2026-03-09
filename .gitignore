@@ -1,0 +1,4 @@
+node_modules/
+hostapp/android/app/build/
+hostapp/ios/Pods/
+.env
